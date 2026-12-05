@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NXT Community - DELTA IOS</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: #000000;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Tajawal", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 34px;
+    }
+
+    .title {
+      font-size: clamp(1.35rem, 4.5vw, 1.8rem);
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #ffffff;
+      animation: pulseGlow 1.6s ease-in-out infinite;
+    }
+
+    .subtitle {
+      font-size: clamp(1.05rem, 3.6vw, 1.3rem);
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #f3f4f6;
+      animation: pulseGlow 1.6s ease-in-out infinite 0.2s;
+    }
+
+    .status {
+      font-size: clamp(0.95rem, 3.2vw, 1.15rem);
+      font-weight: 400;
+      color: #d1d5db;
+      animation: pulseFade 1.6s ease-in-out infinite 0.4s;
+    }
+
+    .fallback-link {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: #9ca3af;
+      text-decoration: underline;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        opacity: 1;
+        text-shadow: 0 0 14px rgba(255, 255, 255, 0.42), 0 0 28px rgba(255, 255, 255, 0.16);
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.35;
+        text-shadow: 0 0 4px rgba(255, 255, 255, 0.08);
+        transform: scale(0.985);
+      }
+    }
+
+    @keyframes pulseFade {
+      0%, 100% {
+        opacity: 0.95;
+      }
+      50% {
+        opacity: 0.28;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="title">NXT Community</div>
+    <div class="subtitle">DELTA IOS</div>
+    <div class="status" id="statusText">يتم التثبيت</div>
+    <a class="fallback-link" id="directDownload" href="https://example.com/game-file" download>
+      إذا لم يبدأ التحميل اضغط هنا
+    </a>
+  </main>
+
+  <script>
+    const DOWNLOAD_URL = "https://example.com/game-file";
+
+    const linkEl = document.getElementById("directDownload");
+    const statusEl = document.getElementById("statusText");
+    linkEl.href = DOWNLOAD_URL;
+
+    setTimeout(() => {
+      const a = document.createElement("a");
+      a.href = DOWNLOAD_URL;
+      a.setAttribute("download", "");
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+
+      setTimeout(() => {
+        window.location.href = DOWNLOAD_URL;
+        statusEl.textContent = "جاري بدء التحميل...";
+      }, 400);
+    }, 1200);
+  </script>
+</body>
+</html>
