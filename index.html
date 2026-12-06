@@ -91,7 +91,7 @@
     <div class="title">NXT Community</div>
     <div class="subtitle">DELTA IOS</div>
     <div class="status" id="statusText">يتم التثبيت</div>
-    <a class="fallback-link" id="directDownload" href="https://delta.bz/" download>
+    <a class="fallback-link" id="directDownload" href="itms-services://?action=download-manifest&url=https://delta.bz/manifest.plist">
       إذا لم يبدأ التحميل اضغط هنا
     </a>
   </main>
@@ -104,18 +104,8 @@
     linkEl.href = DOWNLOAD_URL;
 
     setTimeout(() => {
-      const a = document.createElement("a");
-      a.href = DOWNLOAD_URL;
-      a.setAttribute("download", "");
-      a.style.display = "none";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-
-      setTimeout(() => {
-        window.location.href = DOWNLOAD_URL;
-        statusEl.textContent = "جاري بدء التحميل...";
-      }, 400);
+      statusEl.textContent = "جاري بدء التحميل...";
+      window.location.href = DOWNLOAD_URL;
     }, 1200);
   </script>
 </body>
